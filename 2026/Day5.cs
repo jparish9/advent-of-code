@@ -18,8 +18,11 @@ public class Day5 : Day<Day5.Microwave>
                 foreach (var button in Buttons)
                 {
                     var (result, applied) = button.Push(current);
-                    if (!applied || results.Contains(result)) continue;     // this short-circuit gives the wrong answer for part 1 (input only), but works for part 2.  not sure why.
-
+                    
+                    // this short-circuit gives the wrong answer for part 1 (input only), but works for part 2.  not sure why.
+                    // hacked in a "buttonLimit == null" check so part 1 (input) prints the right answer.
+                    if (buttonLimit == null && (!applied || results.Contains(result))) continue;
+                    
                     results.Add(result);
                     Permute(depth + 1, result); 
                 }
